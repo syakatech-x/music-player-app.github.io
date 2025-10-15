@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <title>music-player</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="container">
+            <div class="music-player">
+                <nav>
+                    <div class="circle"><img src="img/angle-left.svg" /></div>
+                    <div class="circle"><img src="img/menu-bar.svg" /></div>
+                </nav>
+                <img src="img/knight-in-flowers.jpeg" alt="knight in flowers" class="song-image"/>
+                <h1>Golden Brown</h1>
+                <p>The Stranglers</p>
+                  <p class="current-time">00:00 / 00:00</p>
+                <audio id="song" loop>
+                    <source
+                        src="songs/golden-brown-The-Stranglers.mp3"
+                        type="audio/mpeg"
+                    />
+                </audio>
+                <input type="range" id="progress">
+                <div class="controls">
+                  <div>
+                    <img src="img/arrow-backward.svg" class="backward-btn">
+                  </div>
+                  <div>
+                    <img src="img/arrow-play.svg" id="control-icon" class="play" onclick="ctrlSong()">
+                  </div>
+                  <div>
+                    <img src="img/arrow-forward.svg" class="forward-btn">
+                  </div>
+                </div>
+            </div>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
