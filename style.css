@@ -13,20 +13,129 @@
     height: 100vh;
     padding: 5px;
     box-sizing: border-box;
-    background: linear-gradient(#ccc200, #000000);
+    background: linear-gradient(#ccc200, #eeeeee);
 }
 
 /* DESKTOP */
 @media (min-width: 768px) {
     .music-player {
         width: 400px;
-        margin: 100px auto;
+        margin: 150px auto;
         background-color: #f7f7f7;
+        background-size: cover;
+        background-image: linear-gradient(rgba(0, 0, 0, 0.5)),
+            url(img/knight-in-flowers.jpeg);
+        padding: 12px 18px;
+        box-sizing: border-box;
+        border-radius: 6px;
+        box-shadow: 1px 1px 3px 3px rgba(0, 0, 0, 0.3);
     }
     .music-player nav {
         display: flex;
         justify-content: space-between;
         align-items: center;
+    }
+    .music-player nav .circle {
+        position: relative;
+        width: 47px;
+        height: 47px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .music-player nav .circle img {
+        position: absolute;
+        top: 21%;
+        left: 33%;
+        width: 27px;
+    }
+    .music-player nav .circle img[src="img/menu-bar.svg"] {
+        width: 33px;
+        top: 15%;
+        left: 15.5%;
+    }
+    .music-player .song-image {
+        display: block;
+        margin: 30px auto;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        border: 4px solid #f4f4f4;
+        object-fit: cover;
+        object-position: center;
+        animation: rotate 10s linear infinite;
+        animation-play-state: paused;
+    }
+    .music-player h1 {
+        text-align: center;
+        color: #ddd;
+    }
+    .music-player p {
+        text-align: center;
+        color: #ddd;
+    }
+    .music-player .current-time {
+        margin: 17px auto 0;
+        text-align: center;
+    }
+    #progress {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 6px;
+        background: #de7f00;
+        border-radius: 4px;
+        cursor: pointer;
+        margin: 5px auto 10px;
+    }
+    #progress::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        background: #de7f00;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 4px solid #fff;
+        box-shadow: 0 5px 5px rgba(255, 26, 26, 0.22);
+    }
+    .music-player .controls {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 25px 0;
+    }
+    .music-player .controls div {
+        width: 60px;
+        height: 60px;
+        background: #fff;
+        border-radius: 50%;
+        margin: 0 10px;
+        position: relative;
+    }
+    .music-player .controls div:hover:active {
+        background: #ccc;
+    }
+    .music-player .controls div:nth-child(2) {
+        width: 80px;
+        height: 80px;
+        background: #ac6403;
+    }
+    .music-player .controls div #control-icon {
+        width: 100%;
+    }
+    .music-player .controls div:nth-child(2):hover:active {
+        background: #cb5d00;
+    }
+    .music-player .controls div .backward-btn {
+        width: 90%;
+        position: absolute;
+        top: 6%;
+        left: 1%;
+    }
+    .music-player .controls div .forward-btn {
+        width: 90%;
+        position: absolute;
+        top: 6%;
+        right: 1%;
     }
 }
 
@@ -89,8 +198,8 @@
         color: #ddd;
     }
     .music-player .current-time {
-      margin: 17px auto 0;
-      text-align: center;
+        margin: 17px auto 0;
+        text-align: center;
     }
     #progress {
         -webkit-appearance: none;
@@ -154,9 +263,10 @@
 }
 
 @keyframes rotate {
-  0% {
-    transform: rotate(0deg);
-  } 100% {
-    transform: rotate(360deg);
-  }
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
